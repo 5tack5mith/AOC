@@ -1,10 +1,23 @@
 with open("input.txt", "r") as file:
     grid = [list(line.strip()) for line in file]
+    trees = set()
     ans =0
-    for i in range(len(grid)-1):
-        for j in range(len(grid[i])-1):
+    for i in range(len(grid)):
+        for j in range(len(grid[i])):
             if grid [i][j] == '#':
-                for k in range(-(j+1),j+1):
-                    for l in range(i+1,len(grid)):
-                        if(grid[i+abs(k)][j+l] == '#' and grid[i+l][j-abs(k)] == '#' and grid[i+l+abs(k)][j-abs(k)+l] == '#'):
-                            ans+=1
+                trees.add((i, j))
+    for (i1, j1) in trees:
+            for (i2, j2) in trees:
+                if(i1,j1) == (i2,j2):
+                    continue
+                dx = i2-i1
+                dy = j2-j1
+                p1 = (i1+dy, j1-dx)
+                p2 = (i2+dy, j2-dx)
+                if p1 in trees and p2 in trees:
+                    ans+=1
+                p1 = (i1-dy, j1+dx)
+                p2 = (i2-dy, j2+dx)
+                if p1 in trees and p2 in trees:
+                    ans+=1
+    print(ans//8)                        
